@@ -1,0 +1,277 @@
+{
+  "provenance": {
+    "implementation": "Blackman/Vigna xoshiro256++ 1.0 and Vigna SplitMix64",
+    "sources": [
+      "https://prng.di.unimi.it/xoshiro256plusplus.c",
+      "https://prng.di.unimi.it/splitmix64.c"
+    ],
+    "generated_by": "script/generate_reference_vectors (compiled spec/reference/xoshiro256plusplus.c)",
+    "encoding": "unsigned 64-bit hexadecimal words, state order s[0] through s[3]"
+  },
+  "outputs": [
+    {
+      "initial_state": [
+        "0000000000000001",
+        "0000000000000002",
+        "0000000000000003",
+        "0000000000000004"
+      ],
+      "outputs": [
+        "0000000002800001",
+        "0000000003800067",
+        "000cc00003800067",
+        "000cc201994400b2",
+        "8012a2019ac433cd",
+        "8a69978acdee33ba",
+        "c271134733154abd",
+        "ac2ba09179169e97",
+        "dbf3190a8f073fd8",
+        "9105f14ab2229220",
+        "69576e14f7917c67",
+        "e817e79337dffde4",
+        "27c420f2b27951f1",
+        "8d82d937547b908d",
+        "093db8420f72979e",
+        "26df21f24c914924",
+        "f9be116f09a1d009",
+        "0838add013f0fa93",
+        "28d8c9410c0eeb41",
+        "f44d1b90fb59d005",
+        "0419ba581af22d18",
+        "8ade0f20f5c601a6",
+        "24ea8f92586ff0c3",
+        "cc52f83afac879e2",
+        "2ea67c2b72f80b0c",
+        "d040b8179211aced",
+        "fbcdbf2e77c03096",
+        "896d8c76a153471f",
+        "76016e4b9a136789",
+        "ff13d1e99b2b3c8f",
+        "695e72a023f5587b",
+        "954711bc40aef756",
+        "6fd56ed930d34ffc",
+        "746a9a1b429c12cb",
+        "eabcd4b821aa729d",
+        "c1b1a8d27466441f",
+        "8591bc731290509d",
+        "bb173ff345873789",
+        "23828ceee604a27d",
+        "b6a02bdf507327a4",
+        "dabbd66ecafb3a8f",
+        "839165a67e7f0a6e",
+        "ebf6451c759c45f4",
+        "0d8df5ca963245a7",
+        "b59389f09759f77e",
+        "1ed50b1c6cf661af",
+        "0b18ef148c2933c2",
+        "25d5657d215c5aa6",
+        "9ccd4e01b1693a9e",
+        "33e05e3c8a2b6ef8",
+        "bd117953c1095683",
+        "309a39429e1b152a",
+        "b17e494b3735e56d",
+        "330b5cfcb5772f58",
+        "9bb8be3f2819e440",
+        "3717bc65c3afd7b2",
+        "7cc3fea8d6606fe3",
+        "7089aa6ecdbe93fd",
+        "28fcf326189bc759",
+        "6ab3205fda34eb4f",
+        "4dc51fa1c8120143",
+        "bc9121b92645cc76",
+        "0ca688201274fc6c",
+        "fd469ab1ac0e21fa",
+        "608fe4afa91cf6e5",
+        "b8a9f94fa573f53e",
+        "1236d3b687b71f7b",
+        "85a91bf48a4831dd",
+        "4451ebee728e631d",
+        "b347349fff5902c1",
+        "73df52e8d3fa22a4",
+        "a7ee018ec8c004ef",
+        "c789a301ad25109c",
+        "08bbbb9d2027a3a3",
+        "aa9a745c4d16ba30",
+        "9568d1e57f6a0351",
+        "e50765618cc60ff1",
+        "96000b5b960e1c67",
+        "2ffcf1932ca7404a",
+        "e0c76165d7011eb8",
+        "92c08935c4b23fca",
+        "6d3b9cf7f6e8f2ac",
+        "4989586bfe6d3547",
+        "b8db16ff4926742a",
+        "f66cd4517dcc3297",
+        "7db3791dea0f3b42",
+        "3eaeadc16917230c",
+        "5ac5f13e9bdd1946",
+        "e316b3222217d3f4",
+        "a9bc9a3579ea3d98",
+        "83e2c39d99600301",
+        "f21fede8f9007624",
+        "b6f22e8836b7dc9f",
+        "c0652588c6292814",
+        "70722f70e9c62ea5",
+        "f9aa56711e015bcf",
+        "c08f4382fc92bb32",
+        "230ec4de0dad2f9a",
+        "6dbd9ce11c8dd31a",
+        "11770c9197a61162"
+      ]
+    },
+    {
+      "initial_state": [
+        "ffffffffffffffff",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000001"
+      ],
+      "outputs": [
+        "ffffffffffffffff",
+        "ffffffffff00000d",
+        "fffe200000000010",
+        "0002200044000020",
+        "000220ffc321f76e",
+        "3eedc1008061f843",
+        "ff1086dec7be0887",
+        "020165a5b5a03715",
+        "7597281dc44d5175",
+        "85c94367fcb40af8"
+      ]
+    },
+    {
+      "initial_state": [
+        "0000000000000000",
+        "0000000000000001",
+        "ffffffffffffffff",
+        "000000000000002a"
+      ],
+      "outputs": [
+        "0000000015000000",
+        "00000000158002db",
+        "ffa49fffea7ffd14",
+        "005940f5ebe20000",
+        "405b60f612609248",
+        "1447534404b49af9",
+        "140c61e05f553cce",
+        "9aceb0f64ada96a2",
+        "d82020ed656f2d18",
+        "df0b1e7278d13249"
+      ]
+    },
+    {
+      "initial_state": [
+        "0123456789abcdef",
+        "fedcba9876543210",
+        "0000000000000001",
+        "0000000000000002"
+      ],
+      "outputs": [
+        "b4e81b4e822c5f91",
+        "edcba98763c3212c",
+        "0fe80ba986654340",
+        "a1b156d08006997c",
+        "c77d0f6c515469bb",
+        "c9c52758c84b3574",
+        "2f395a87688045c1",
+        "a27d8bec4c214306",
+        "6d7db34350bf3cd9",
+        "b34f6c5abd4993dd"
+      ]
+    }
+  ],
+  "splitmix64": [
+    {
+      "seed": "0000000000000000",
+      "state": [
+        "e220a8397b1dcdaf",
+        "6e789e6aa1b965f4",
+        "06c45d188009454f",
+        "f88bb8a8724c81ec"
+      ]
+    },
+    {
+      "seed": "0000000000000001",
+      "state": [
+        "910a2dec89025cc1",
+        "beeb8da1658eec67",
+        "f893a2eefb32555e",
+        "71c18690ee42c90b"
+      ]
+    },
+    {
+      "seed": "000000000000002a",
+      "state": [
+        "bdd732262feb6e95",
+        "28efe333b266f103",
+        "47526757130f9f52",
+        "581ce1ff0e4ae394"
+      ]
+    },
+    {
+      "seed": "ffffffffffffffff",
+      "state": [
+        "e4d971771b652c20",
+        "e99ff867dbf682c9",
+        "382ff84cb27281e9",
+        "6d1db36ccba982d2"
+      ]
+    }
+  ],
+  "jumps": [
+    {
+      "operation": "jump",
+      "initial_state": [
+        "0000000000000001",
+        "0000000000000002",
+        "0000000000000003",
+        "0000000000000004"
+      ],
+      "state": [
+        "8c7a153956b5f3d1",
+        "701f1a713401d85e",
+        "6527f66a65469085",
+        "8386b786c4408050"
+      ],
+      "outputs": [
+        "ec879073673df437",
+        "20d212a39aca1eaa",
+        "c19d712a27e40f57",
+        "6ff0e08dc71026a1",
+        "966bdceb5c423710",
+        "78770c15d47e19ea",
+        "84cfaae73aa9756a",
+        "62408345715a13e6",
+        "8196e08940ff93c8",
+        "87609d8b6361dc82"
+      ]
+    },
+    {
+      "operation": "long_jump",
+      "initial_state": [
+        "0000000000000001",
+        "0000000000000002",
+        "0000000000000003",
+        "0000000000000004"
+      ],
+      "state": [
+        "096a8eb71295a400",
+        "dbf84991e50f4516",
+        "534ee745810d2a0e",
+        "31655ca1a2215bf1"
+      ],
+      "outputs": [
+        "b5c4ea370b330bf5",
+        "5173cc693c0fa533",
+        "1dc5df0151f7b491",
+        "e7b055cfeabc4661",
+        "0a7af0954da3006b",
+        "37dd1e3705096085",
+        "e069a2721041f7ad",
+        "d0b2049aa13ff3b0",
+        "d7552aa40798375a",
+        "e30717ec1d66c9f3"
+      ]
+    }
+  ]
+}

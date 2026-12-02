@@ -1,0 +1,72 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "json"
+require "open3"
+require "shellwords"
+require "tmpdir"
+
+# Compiles the vendored C reference and runs it to produce the golden vectors.
+# All expected state/output words come from the C program; the Ruby RNG is never loaded.
+module Reference
+  ROOT = File.expand_path("..", __dir__)
+  SOURCE = File.join(ROOT, "spec/reference/xoshiro256plusplus.c")
+  VECTORS = File.join(ROOT, "spec/reference/vectors.json")
+  STATES = [
+    [1, 2, 3, 4],
+    [0xffffffffffffffff, 0, 0, 1],
+    [0, 1, 0xffffffffffffffff, 42],
+    [0x0123456789abcdef, 0xfedcba9876543210, 1, 2]
+  ].map(&:freeze).freeze
+  SEEDS = [0, 1, 42, 0xffffffffffffffff].freeze
+
+  def self.with_executable
+    Dir.mktmpdir("xoshiro256-reference-") do |directory|
+      executable = File.join(directory, "reference")
+      command = Shellwords.split(ENV.fetch("CC", "cc")) +
+                ["-std=c99", "-O2", "-Wall", "-Wextra", "-Werror", SOURCE, "-o", executable]
+      output, status = Open3.capture2e(*command)
+      raise "C compilation failed:\n#{output}" unless status.success?
+
+      yield executable
+    end
+  end
+
+  def self.hex(words)
+    words.map { |word| format("%016x", word) }
+  end
+
+  def self.run(executable, *)
+    output, status = Open3.capture2e(executable, *)
+    raise "C reference failed:\n#{output}" unless status.success?
+
+    output.lines.map(&:chomp)
+  end
+end
+
+Reference.with_executable do |executable|
+  vectors = {
+    provenance: {
+      implementation: "Blackman/Vigna xoshiro256++ 1.0 and Vigna SplitMix64",
+      sources:        ["https://prng.di.unimi.it/xoshiro256plusplus.c", "https://prng.di.unimi.it/splitmix64.c"],
+      generated_by:   "script/generate_reference_vectors (compiled spec/reference/xoshiro256plusplus.c)",
+      encoding:       "unsigned 64-bit hexadecimal words, state order s[0] through s[3]"
+    },
+    outputs:    Reference::STATES.each_with_index.map do |state, index|
+      count = index.zero? ? 100 : 10
+      words = Reference.hex(state)
+      { initial_state: words, outputs: Reference.run(executable, "next", count.to_s, *words) }
+    end,
+    splitmix64: Reference::SEEDS.map do |seed|
+      word = Reference.hex([seed]).first
+      { seed: word, state: Reference.run(executable, "seed", word) }
+    end,
+    jumps:      %w[jump long_jump].map do |operation|
+      words = Reference.hex(Reference::STATES.first)
+      result = Reference.run(executable, operation, "10", *words)
+      { operation: operation, initial_state: words, state: result.first(4), outputs: result.drop(4) }
+    end
+  }
+  File.write(Reference::VECTORS, "#{JSON.pretty_generate(vectors)}\n")
+  puts "Generated #{Reference::VECTORS} from C."
+end
