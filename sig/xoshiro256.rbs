@@ -1,0 +1,25 @@
+module Xoshiro256
+  VERSION: String
+
+  class Error < StandardError
+  end
+
+  class Random
+    attr_reader seed: Integer?
+
+    def self.from_state: (Integer s0, Integer s1, Integer s2, Integer s3) -> instance
+    def initialize: (?Integer seed) -> void
+    def next_u64: () -> Integer
+    alias next next_u64
+    def rand: (?nil) -> Float
+            | (Integer) -> Integer
+            | (Float) -> Float
+            | (Numeric & _ToInt) -> Integer
+            | (Range[Integer]) -> Integer
+            | (Range[Numeric]) -> Float
+    def bytes: (Integer length) -> String
+    def jump: () -> self
+    def long_jump: () -> self
+    def state: () -> Array[Integer]
+  end
+end
