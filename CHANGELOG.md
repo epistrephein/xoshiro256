@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 - 2026-12-03
 
-- xoshiro256++ 1.0 generator, verified against the C reference.
+- xoshiro256++ generator, verified against the C reference.
 - SplitMix64 seeding and raw-state restore with `from_state`.
 - Ruby-like `rand` for floats, integers and ranges, without modulo bias.
 - `bytes` for binary output.

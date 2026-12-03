@@ -2,8 +2,9 @@
 
 A small, dependency-free, pure-Ruby implementation of [**xoshiro256++**](https://en.wikipedia.org/wiki/Xorshift#xoshiro256++).
 
-It follows the reference implementation by [David Blackman and Sebastiano Vigna](https://prng.di.unimi.it/)
-and uses SplitMix64 to expand a 64-bit seed into the generator's 256-bit state.
+It follows the [reference implementation](https://prng.di.unimi.it/) by David
+Blackman and Sebastiano Vigna and uses SplitMix64 to expand a 64-bit seed into
+the generator's 256-bit state.
 
 xoshiro256++ is a fast, high-quality **non-cryptographic** PRNG. Do not use it
 for keys, tokens, passwords, salts or other security-sensitive randomness.
