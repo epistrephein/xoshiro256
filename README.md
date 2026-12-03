@@ -59,6 +59,29 @@ rng.seed           # => nil (raw state has no originating seed)
 `from_state` requires exactly four Integer words in `0..0xffffffffffffffff` and
 rejects the all-zero state. It preserves the words directly, bypassing SplitMix64.
 
+### Shuffling and sampling
+
+`Array#shuffle`, `Array#shuffle!` and `Array#sample` accept any object that
+responds to `rand` through their `random:` keyword, so a generator can be passed
+in place of Ruby's `Random`:
+
+```ruby
+rng = Xoshiro256::Random.new(1234)
+
+deck = (1..52).to_a.shuffle(random: rng)
+hand = deck.sample(5, random: rng)
+```
+
+Ruby shuffles with Fisher-Yates: walking the array from the end, it calls
+`rng.rand(n)` for each position and swaps the element with the one at the
+returned index. The result depends only on the generator's stream, so the same
+seed always produces the same order:
+
+```ruby
+%w[a b c d e].shuffle(random: Xoshiro256::Random.new(42))
+# => ["c", "e", "d", "a", "b"]
+```
+
 ### Parallel streams
 
 `jump` advances the state as if `2^128` values had been generated, while
