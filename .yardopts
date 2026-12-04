@@ -1,7 +1,7 @@
 --markup markdown
 --readme README.md
 --output-dir rdoc
---title "Xoshiro256 API"
+--title "Xoshiro256"
 --fail-on-warning
 lib/**/*.rb
 -

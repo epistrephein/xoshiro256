@@ -1,4 +1,4 @@
-# Xoshiro256
+# Xoshiro256 [![CI](https://github.com/epistrephein/xoshiro256/actions/workflows/ci.yml/badge.svg)](https://github.com/epistrephein/xoshiro256/actions/workflows/ci.yml)
 
 A small, dependency-free, pure-Ruby implementation of [**xoshiro256++**](https://en.wikipedia.org/wiki/Xorshift#xoshiro256++).
 
@@ -6,7 +6,7 @@ It follows the [reference implementation](https://prng.di.unimi.it/) by David
 Blackman and Sebastiano Vigna and uses SplitMix64 to expand a 64-bit seed into
 the generator's 256-bit state.
 
-xoshiro256++ is a fast, high-quality **non-cryptographic** PRNG. Do not use it
+xoshiro256++ is a fast, high-quality, **non-cryptographic** PRNG. Do not use it
 for keys, tokens, passwords, salts or other security-sensitive randomness.
 
 ## Installation
@@ -28,7 +28,7 @@ gem "xoshiro256"
 ```ruby
 require "xoshiro256"
 
-rng = Xoshiro256::Random.new(1234)
+rng = Xoshiro256::Random.new
 
 rng.next_u64        # raw 64-bit unsigned integer
 rng.rand            # Float in [0, 1)
@@ -38,6 +38,8 @@ rng.rand(10..20)    # Integer in 10..20
 rng.bytes(32)       # 32 random bytes
 ```
 
+Without arguments, the generator is seeded from Ruby's `Random.new_seed`.
+An Integer seed can be passed as an argument to make the output reproducible.
 The same seed always produces the same stream:
 
 ```ruby

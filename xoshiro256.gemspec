@@ -14,6 +14,7 @@ Gem::Specification.new do |spec|
   spec.license     = "MIT"
 
   spec.metadata = {
+    "homepage_uri"          => "https://github.com/epistrephein/xoshiro256",
     "source_code_uri"       => "https://github.com/epistrephein/xoshiro256",
     "changelog_uri"         => "https://github.com/epistrephein/xoshiro256/blob/main/CHANGELOG.md",
     "bug_tracker_uri"       => "https://github.com/epistrephein/xoshiro256/issues",
