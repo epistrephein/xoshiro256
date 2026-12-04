@@ -7,6 +7,7 @@
 # Gems
 *.gem
 /pkg
+/checksums
 
 # RSpec
 .rspec_status

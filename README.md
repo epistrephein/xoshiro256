@@ -54,6 +54,7 @@ implementation:
 
 ```ruby
 rng = Xoshiro256::Random.from_state(1, 2, 3, 4)
+
 rng.state          # => [1, 2, 3, 4] (a frozen snapshot)
 rng.next_u64       # => 0x0000000002800001
 rng.seed           # => nil (raw state has no originating seed)
