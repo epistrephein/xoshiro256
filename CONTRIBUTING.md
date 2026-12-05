@@ -27,18 +27,18 @@ GitHub with your changes and ask a maintainer for a review.
 ### Tools and integrations
 
 We use [RSpec](https://rspec.info/) as the testing framework. The test suite
-lives in the `spec` directory and can be run with `bundle exec rake spec`.
+lives in the `spec/` directory and can be run with `bundle exec rake spec`.
 
-We use [RuboCop](https://rubocop.org/) to enforce a consistent code style.
+Consistent code style is enforced with [RuboCop](https://rubocop.org/).
 You can check your changes against the project's configuration with
 `bundle exec rake rubocop`.
 
-The type signatures in `sig` are validated with [RBS](https://github.com/ruby/rbs)
+The type signatures in `sig/` are validated with [RBS](https://github.com/ruby/rbs)
 via `bundle exec rake rbs`.
 
 You can run all three together with `bundle exec rake test`. These checks are
-also run automatically on every push to `main` and every pull request via
-GitHub Actions.
+also run automatically on every push to `main` and every pull request via GitHub
+Actions.
 
 Documentation is generated with [YARD](https://yardoc.org/) and can be built
 using `bundle exec rake yard`. The HTML documentation will be produced in the
@@ -50,7 +50,7 @@ The specs compare outputs, SplitMix64 seeding and jumps against golden vectors
 in `spec/reference/vectors.json`, so they need no C compiler. The vectors are
 produced by the Blackman/Vigna C reference vendored in `spec/reference/xoshiro256plusplus.c`.
 
-To regenerate them (requires a C99 compiler; honors `CC`), run:
+To regenerate them (requires a C99 compiler, honors `CC`), run:
 
 ```sh
 script/generate_reference_vectors
