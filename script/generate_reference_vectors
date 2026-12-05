@@ -12,13 +12,44 @@ module Reference
   ROOT = File.expand_path("..", __dir__)
   SOURCE = File.join(ROOT, "spec/reference/xoshiro256plusplus.c")
   VECTORS = File.join(ROOT, "spec/reference/vectors.json")
+
+  MASK_64 = (1 << 64) - 1
+  GOLDEN_GAMMA = 0x9e3779b97f4a7c15
+  OUTPUT_COUNT = 20
+  FIRST_OUTPUT_COUNT = 100
+  INPUT_SEED = 20_261_204
+
   STATES = [
     [1, 2, 3, 4],
-    [0xffffffffffffffff, 0, 0, 1],
-    [0, 1, 0xffffffffffffffff, 42],
-    [0x0123456789abcdef, 0xfedcba9876543210, 1, 2]
+    [MASK_64, 0, 0, 1],
+    [0, 1, MASK_64, 42],
+    [0x0123456789abcdef, 0xfedcba9876543210, 1, 2],
+    [1, 0, 0, 0],
+    [0, 1, 0, 0],
+    [0, 0, 1, 0],
+    [0, 0, 0, 1],
+    [1 << 63, 0, 0, 0],
+    [0, 0, 0, 1 << 63],
+    [MASK_64, MASK_64, MASK_64, MASK_64],
+    [MASK_64, 0, MASK_64, 0],
+    [0x5555555555555555, 0xaaaaaaaaaaaaaaaa, 0x5555555555555555, 0xaaaaaaaaaaaaaaaa],
+    [0x00000000ffffffff, 0xffffffff00000000, 0x00000000ffffffff, 0xffffffff00000000],
+    [0xdeadbeefcafebabe, 0x0badc0ffee0ddf00, 0x1234567890abcdef, 0xfedcba0987654321],
+    [1 << 63, 1 << 63, 1 << 63, 1 << 63]
   ].map(&:freeze).freeze
-  SEEDS = [0, 1, 42, 0xffffffffffffffff].freeze
+
+  # Seed edges (including the seed whose first SplitMix64 state is zero), then random seeds.
+  SEEDS = begin
+    edges = [0, 1, 2, 3, 42, MASK_64, MASK_64 - 1, 1 << 63, (1 << 63) - 1,
+             GOLDEN_GAMMA, (-GOLDEN_GAMMA) & MASK_64, 0x00000000ffffffff, 0xffffffff00000000,
+             0x5555555555555555, 0xaaaaaaaaaaaaaaaa] + [4, 8, 16, 31, 32, 33, 48, 62].map { |bit| 1 << bit }
+    source = Random.new(INPUT_SEED)
+    (edges + Array.new(64 - edges.length) { source.rand(1 << 64) }).freeze
+  end
+
+  # Seeds whose SplitMix64 states also serve as jump starting points.
+  JUMP_SEEDS = [0, 1, 42, MASK_64].freeze
+  JUMP_SEQUENCES = [%w[jump], %w[long_jump], %w[long_jump jump]].freeze
 
   def self.with_executable
     Dir.mktmpdir("xoshiro256-reference-") do |directory|
@@ -42,6 +73,36 @@ module Reference
 
     output.lines.map(&:chomp)
   end
+
+  def self.outputs(executable)
+    STATES.each_with_index.map do |state, index|
+      count = index.zero? ? FIRST_OUTPUT_COUNT : OUTPUT_COUNT
+      words = hex(state)
+      { initial_state: words, outputs: run(executable, "next", count.to_s, *words) }
+    end
+  end
+
+  def self.splitmix64(executable)
+    SEEDS.map do |seed|
+      word = hex([seed]).first
+      { seed: word, state: run(executable, "seed", word) }
+    end
+  end
+
+  # Applies each operation in turn with the C CLI; only the last call emits outputs.
+  def self.jumps(executable)
+    starts = STATES.first(4).map { |state| hex(state) } +
+             JUMP_SEEDS.map { |seed| run(executable, "seed", hex([seed]).first) }
+    starts.product(JUMP_SEQUENCES).map do |words, operations|
+      result = jump_sequence(executable, words, operations)
+      { operations: operations, initial_state: words, state: result.first(4), outputs: result.drop(4) }
+    end
+  end
+
+  def self.jump_sequence(executable, words, operations)
+    state = operations[0...-1].reduce(words) { |current, operation| run(executable, operation, "0", *current) }
+    run(executable, operations.last, OUTPUT_COUNT.to_s, *state)
+  end
 end
 
 Reference.with_executable do |executable|
@@ -52,20 +113,9 @@ Reference.with_executable do |executable|
       generated_by:   "script/generate_reference_vectors (compiled spec/reference/xoshiro256plusplus.c)",
       encoding:       "unsigned 64-bit hexadecimal words, state order s[0] through s[3]"
     },
-    outputs:    Reference::STATES.each_with_index.map do |state, index|
-      count = index.zero? ? 100 : 10
-      words = Reference.hex(state)
-      { initial_state: words, outputs: Reference.run(executable, "next", count.to_s, *words) }
-    end,
-    splitmix64: Reference::SEEDS.map do |seed|
-      word = Reference.hex([seed]).first
-      { seed: word, state: Reference.run(executable, "seed", word) }
-    end,
-    jumps:      %w[jump long_jump].map do |operation|
-      words = Reference.hex(Reference::STATES.first)
-      result = Reference.run(executable, operation, "10", *words)
-      { operation: operation, initial_state: words, state: result.first(4), outputs: result.drop(4) }
-    end
+    outputs:    Reference.outputs(executable),
+    splitmix64: Reference.splitmix64(executable),
+    jumps:      Reference.jumps(executable)
   }
   File.write(Reference::VECTORS, "#{JSON.pretty_generate(vectors)}\n")
   puts "Generated #{Reference::VECTORS} from C."

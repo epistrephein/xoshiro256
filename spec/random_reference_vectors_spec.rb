@@ -8,6 +8,10 @@ require "json"
 # No C compiler or generation tooling is used by these permanent golden tests.
 module ReferenceVectors
   DATA = JSON.parse(File.read(File.join(__dir__, "reference/vectors.json"))).freeze
+
+  def self.seeded_state(seed)
+    DATA.fetch("splitmix64").find { |vector| vector.fetch("seed") == seed }.fetch("state").map { |word| word.to_i(16) }
+  end
 end
 
 RSpec.describe Xoshiro256::Random do
@@ -30,29 +34,21 @@ RSpec.describe Xoshiro256::Random do
     end
 
     it "normalizes negative seeds to unsigned 64 bits" do
-      expected = ReferenceVectors::DATA.fetch("splitmix64").last.fetch("state").map { |word| word.to_i(16) }
-      expect(described_class.new(-1).state).to eq(expected)
+      expect(described_class.new(-1).state).to eq(ReferenceVectors.seeded_state("ffffffffffffffff"))
     end
 
     it "uses only the low 64 bits of oversized seeds" do
-      expected = ReferenceVectors::DATA.fetch("splitmix64").first.fetch("state").map { |word| word.to_i(16) }
-      expect(described_class.new(1 << 64).state).to eq(expected)
+      expect(described_class.new(1 << 64).state).to eq(ReferenceVectors.seeded_state("0000000000000000"))
     end
   end
 
-  ReferenceVectors::DATA.fetch("jumps").each do |vector|
-    describe "##{vector.fetch('operation')} against xoshiro256++ 1.0" do
-      subject(:rng) do
-        described_class.from_state(*vector.fetch("initial_state").map { |word| word.to_i(16) })
-      end
-
-      it "matches the C state from #{vector.fetch('initial_state')}" do
-        rng.public_send(vector.fetch("operation"))
+  describe "#jump and #long_jump against xoshiro256++ 1.0" do
+    ReferenceVectors::DATA.fetch("jumps").each do |vector|
+      it "matches the C state and next #{vector.fetch('outputs').length} outputs " \
+         "after #{vector.fetch('operations').join(' + ')} from #{vector.fetch('initial_state')}" do
+        rng = described_class.from_state(*vector.fetch("initial_state").map { |word| word.to_i(16) })
+        vector.fetch("operations").each { |operation| rng.public_send(operation) }
         expect(rng.state).to eq(vector.fetch("state").map { |word| word.to_i(16) })
-      end
-
-      it "matches the next ten C outputs" do
-        rng.public_send(vector.fetch("operation"))
         expected = vector.fetch("outputs").map { |word| word.to_i(16) }
         expect(Array.new(expected.length) { rng.next_u64 }).to eq(expected)
       end
