@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Reduce allocations in `jump` and `long_jump` by testing polynomial bits with `Integer#[]`.
+
 ## 0.1.0 - 2026-12-03
 
 - xoshiro256++ generator, verified against the C reference.

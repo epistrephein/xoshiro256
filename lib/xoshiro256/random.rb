@@ -335,7 +335,7 @@ module Xoshiro256
 
       polynomial.each do |word|
         64.times do |bit|
-          if (word & (1 << bit)).positive?
+          if word[bit] == 1
             4.times { |index| jumped[index] ^= @state[index] }
           end
           step

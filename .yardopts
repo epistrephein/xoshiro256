@@ -1,4 +1,5 @@
 --markup markdown
+--markup-provider yard
 --readme README.md
 --output-dir rdoc
 --title "Xoshiro256"
