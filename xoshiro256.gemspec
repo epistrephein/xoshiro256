@@ -15,10 +15,10 @@ Gem::Specification.new do |spec|
 
   spec.metadata = {
     "homepage_uri"          => "https://github.com/epistrephein/xoshiro256",
-    "source_code_uri"       => "https://github.com/epistrephein/xoshiro256",
     "changelog_uri"         => "https://github.com/epistrephein/xoshiro256/blob/main/CHANGELOG.md",
+    "source_code_uri"       => "https://github.com/epistrephein/xoshiro256",
+    "documentation_uri"     => "https://epistrephein.github.io/xoshiro256/",
     "bug_tracker_uri"       => "https://github.com/epistrephein/xoshiro256/issues",
-    "documentation_uri"     => "https://rubydoc.info/github/epistrephein/xoshiro256",
     "rubygems_mfa_required" => "true"
   }
 

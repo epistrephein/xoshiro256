@@ -101,6 +101,8 @@ These operations are useful for creating deterministic, non-overlapping streams
 for parallel computations. Instances are mutable; prefer one generator per
 thread or worker instead of sharing an instance concurrently.
 
+For more details, see the [full API documentation](https://epistrephein.github.io/xoshiro256/).
+
 ## Contributing
 
 Bug reports and pull requests are welcome on [GitHub](https://github.com/epistrephein/xoshiro256).

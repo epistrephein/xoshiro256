@@ -1,7 +1,7 @@
 --markup markdown
 --markup-provider yard
 --readme README.md
---output-dir rdoc
+--output-dir doc
 --title "Xoshiro256"
 --fail-on-warning
 lib/**/*.rb

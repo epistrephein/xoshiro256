@@ -42,7 +42,8 @@ Actions.
 
 Documentation is generated with [YARD](https://yardoc.org/) and can be built
 using `bundle exec rake yard`. The HTML documentation will be produced in the
-gitignored `rdoc` directory.
+gitignored `doc` directory. Live documentation is rebuilt automatically by
+GitHub Actions upon every push to `main` and published to [GitHub Pages](https://epistrephein.github.io/xoshiro256/).
 
 ### Reference vectors
 
