@@ -61,3 +61,6 @@ Procfile.*
 .ruby-gemset
 Gemfile.lock
 gems.locked
+
+# Project-specific
+/_website

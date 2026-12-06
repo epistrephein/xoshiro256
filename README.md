@@ -1,6 +1,7 @@
 # Xoshiro256 [![CI](https://github.com/epistrephein/xoshiro256/actions/workflows/ci.yml/badge.svg)](https://github.com/epistrephein/xoshiro256/actions/workflows/ci.yml)
 
-A small, dependency-free, pure-Ruby implementation of [**xoshiro256++**](https://en.wikipedia.org/wiki/Xorshift#xoshiro256++).
+A small, dependency-free, bit-exact, pure-Ruby implementation of
+[**xoshiro256++**](https://en.wikipedia.org/wiki/Xorshift#xoshiro256++) PRNG.
 
 It follows the [reference implementation](https://prng.di.unimi.it/) by David
 Blackman and Sebastiano Vigna and uses SplitMix64 to expand a 64-bit seed into
@@ -101,7 +102,7 @@ These operations are useful for creating deterministic, non-overlapping streams
 for parallel computations. Instances are mutable; prefer one generator per
 thread or worker instead of sharing an instance concurrently.
 
-For more details, see the [full API documentation](https://epistrephein.github.io/xoshiro256/).
+For more details, see the [full API documentation](https://epistrephein.github.io/xoshiro256/docs/).
 
 ## Contributing
 

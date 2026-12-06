@@ -45,12 +45,15 @@ jobs:
           bundler-cache: true
       - name: Setup Pages
         uses: actions/configure-pages@v6
-      - name: Build YARD docs
-        run: bundle exec rake yard
+      - name: Build website and docs
+        run: |
+          mkdir _website
+          cp -R website/. _website/
+          bundle exec yard doc --output-dir _website/docs
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: doc
+          path: _website
 
   deploy:
     needs: docs
