@@ -45,11 +45,11 @@ module Xoshiro256
     # Builds a generator from four exact unsigned 64-bit state words.
     #
     # Bypasses SplitMix64. Words are preserved in `s[0]` through `s[3]` order.
-    # @param state0 [Integer] first state word, in 0..2**64-1
-    # @param state1 [Integer] second state word, in 0..2**64-1
-    # @param state2 [Integer] third state word, in 0..2**64-1
-    # @param state3 [Integer] fourth state word, in 0..2**64-1
-    # @return [Random] a new generator whose {#seed} is nil
+    # @param state0 [Integer] first state word
+    # @param state1 [Integer] second state word
+    # @param state2 [Integer] third state word
+    # @param state3 [Integer] fourth state word
+    # @return [Random] a new generator
     # @raise [TypeError] if a word is not an Integer
     # @raise [RangeError] if a word is outside 0..2**64-1
     # @raise [ArgumentError] if all four words are zero, or the arity is incorrect
@@ -90,7 +90,6 @@ module Xoshiro256
 
     # Returns the next xoshiro256++ output and advances the state by one step.
     # @return [Integer] unsigned 64-bit value in 0..2**64-1
-    # @raise [FrozenError] if the generator is frozen
     def next_u64
       ensure_not_frozen
       step
@@ -125,10 +124,8 @@ module Xoshiro256
     #   @return [Integer] value respecting the range's inclusive or exclusive end
     # @overload rand(limit)
     #   @param limit [Range<Numeric>] bounded numeric range with a non-Integer endpoint
-    #   @return [Float] scaled value; rounding may reach an inclusive endpoint,
-    #     while an exclusive converted endpoint is excluded
+    #   @return [Float] value in the range
     # @raise [ArgumentError] if the bound or range is invalid or unsupported
-    # @raise [FrozenError] if the generator is frozen
     def rand(limit = nil)
       ensure_not_frozen
 
@@ -149,7 +146,6 @@ module Xoshiro256
     # @return [String] exactly length bytes, with Encoding::BINARY encoding
     # @raise [TypeError] if length is not an Integer
     # @raise [ArgumentError] if length is negative
-    # @raise [FrozenError] if the generator is frozen
     def bytes(length)
       ensure_not_frozen
       raise TypeError, "length must be an Integer" unless length.is_a?(Integer)
@@ -170,7 +166,6 @@ module Xoshiro256
     # Advances the state by the equivalent of 2**128 calls to {#next_u64}.
     # Spaced starting states can be used for streams of at most 2**128 outputs.
     # @return [self] this generator, mutated in place
-    # @raise [FrozenError] if the generator is frozen
     # @example Create a second stream
     #   first = Xoshiro256::Random.new(42)
     #   second = first.dup.jump
@@ -183,7 +178,6 @@ module Xoshiro256
     # Advances the state by the equivalent of 2**192 calls to {#next_u64}.
     # Within each resulting stream, {#jump} can partition work further.
     # @return [self] this generator, mutated in place
-    # @raise [FrozenError] if the generator is frozen
     def long_jump
       ensure_not_frozen
       apply_jump(LONG_JUMP)
