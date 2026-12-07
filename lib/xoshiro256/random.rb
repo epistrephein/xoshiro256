@@ -55,7 +55,7 @@ module Xoshiro256
     # @raise [ArgumentError] if all four words are zero, or the arity is incorrect
     # @example Restore a saved state
     #   rng = Xoshiro256::Random.from_state(1, 2, 3, 4)
-    #   rng.next_u64 # => 0x0000000002800001
+    #   rng.next_u64 # => 41943041
     #   restored = Xoshiro256::Random.from_state(*rng.state)
     #   restored.next_u64 == rng.next_u64 # => true
     def self.from_state(state0, state1, state2, state3)

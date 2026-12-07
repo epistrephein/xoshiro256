@@ -50,6 +50,10 @@ b = Xoshiro256::Random.new(42)
 a.next_u64 == b.next_u64 # => true
 ```
 
+Internally, xoshiro256++ keeps 256 bits of state as four unsigned 64-bit words:
+an Integer seed is expanded into these words with SplitMix64 and every output
+advances them. The four integer words alone determine all future outputs.
+
 To restore an exact internal state or exchange states with another xoshiro256++
 implementation:
 
@@ -57,7 +61,7 @@ implementation:
 rng = Xoshiro256::Random.from_state(1, 2, 3, 4)
 
 rng.state          # => [1, 2, 3, 4] (a frozen snapshot)
-rng.next_u64       # => 0x0000000002800001
+rng.next_u64       # => 41943041
 rng.seed           # => nil (raw state has no originating seed)
 ```
 
@@ -66,9 +70,9 @@ rejects the all-zero state. It preserves the words directly, bypassing SplitMix6
 
 ### Shuffling and sampling
 
-`Array#shuffle`, `Array#shuffle!` and `Array#sample` accept any object that
-responds to `rand` through their `random:` keyword, so a generator can be passed
-in place of Ruby's `Random`:
+`Array#shuffle` and `Array#sample` accept any object that responds to `rand`
+through their `random:` keyword, so a generator can be passed in place of Ruby's
+`Random`:
 
 ```ruby
 rng = Xoshiro256::Random.new(1234)
@@ -114,13 +118,13 @@ and contributors are expected to adhere to the [Code of Conduct](CODE_OF_CONDUCT
 You can contribute changes by forking the project and submitting a pull request.
 To get started:
 
-1. Fork the repo
-2. Install the dependencies (`bin/setup`)
-3. Create your feature branch (`git checkout -b my-new-feature`)
-4. Commit your changes (`git commit -am 'Add some feature'`)
-5. Pass the test and lint suite (`bundle exec rake test`)
-6. Push to the branch (`git push origin my-new-feature`)
-7. Create a new pull request
+1. Fork the repo.
+2. Install the dependencies (`bin/setup`).
+3. Create your feature branch (`git checkout -b my-new-feature`).
+4. Commit your changes (`git commit -am 'Add some feature'`).
+5. Pass the test suite (`bundle exec rake test`).
+6. Push to the branch (`git push origin my-new-feature`).
+7. Create a new pull request.
 
 For more information about contributing to this project, check out [CONTRIBUTING](CONTRIBUTING.md).
 

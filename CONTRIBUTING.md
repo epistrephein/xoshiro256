@@ -68,13 +68,13 @@ for Pull Request submissions.
 
 To submit a PR with your proposed changes, follow these steps:
 
-1. [Fork the repo](https://github.com/epistrephein/xoshiro256/fork) in your GitHub
-   userspace and clone it locally
-2. Install the dependencies with `bin/setup` or `bundle install`
-3. Create a feature branch (`git checkout -b my-new-feature`)
-4. Add your code and commit the changes (`git commit -am 'Add some feature'`)
-5. Run the test and lint suite (`bundle exec rake test`) and make sure all
-   existing and newly introduced tests pass
-6. Push your branch to GitHub (`git push origin my-new-feature`)
+1. [Fork the repo](https://github.com/epistrephein/xoshiro256/fork) in your
+   GitHub userspace and clone it locally.
+2. Install the dependencies with `bin/setup` or `bundle install`.
+3. Create a feature branch (`git checkout -b my-new-feature`).
+4. Add your code and commit the changes (`git commit -am 'Add some feature'`).
+5. Run the test, lint and type-check suite (`bundle exec rake test`) and make
+   sure all existing and newly introduced tests pass.
+6. Push your branch to GitHub (`git push origin my-new-feature`).
 7. Open a [new pull request](https://github.com/epistrephein/xoshiro256/pulls)
-   against the upstream repository
+   against the upstream repository.
