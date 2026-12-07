@@ -213,10 +213,11 @@ module Xoshiro256
       s2 ^= t
       s3 = rotate_left(s3, 45)
 
-      @state[0] = s0 & MASK_64
-      @state[1] = s1 & MASK_64
-      @state[2] = s2 & MASK_64
-      @state[3] = s3 & MASK_64
+      # XOR and rotate_left keep every word within 64 bits, so no masking is needed.
+      @state[0] = s0
+      @state[1] = s1
+      @state[2] = s2
+      @state[3] = s3
 
       result
     end
@@ -336,7 +337,7 @@ module Xoshiro256
         end
       end
 
-      @state = jumped.map { |value| value & MASK_64 }
+      @state = jumped
     end
   end
 end

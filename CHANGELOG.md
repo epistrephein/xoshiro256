@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Reduce allocations in `jump` and `long_jump` by testing polynomial bits with `Integer#[]`.
+- Speed up output generation by dropping redundant 64-bit masks when storing state.
 
 ## 0.1.0 - 2026-12-03
 
