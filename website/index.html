@@ -13,7 +13,6 @@
     :root {
       --steel: #edf0f4;
       --panel: #e1e6ee;
-      --fog: #cdd4df;
       --slate: #5a6478;
       --ink: #161c2c;
       --ruby: #b62942;
@@ -54,9 +53,33 @@
       letter-spacing: -0.035em;
     }
 
+    .title {
+      position: relative;
+      display: inline-block;
+    }
+
+    .title .label {
+      position: absolute;
+      right: 0;
+      top: 100%;
+      margin-top: -0.05em;
+    }
+
+    .title .label span {
+      display: block;
+      line-height: 1;
+      margin-right: -0.14em;
+      color: var(--ruby);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
     .lede {
       max-width: 30rem;
-      margin: 1rem auto 0;
+      margin: 1.5rem auto 0;
       font-size: 1.25rem;
       line-height: 1.45;
       color: var(--slate);
@@ -170,6 +193,7 @@
 
     @media (max-width: 34rem) {
       main { padding-top: 4rem; }
+      .title .label span { font-size: 0.625rem; }
       pre { padding: 1rem; font-size: 0.8125rem; }
     }
 
@@ -181,7 +205,7 @@
 <body>
   <main>
     <header>
-      <h1>xoshiro256</h1>
+      <h1><span class="title">xoshiro256<span class="label"><span>Ruby gem</span></span></span></h1>
       <p class="lede">A small, dependency-free, bit-exact, pure-Ruby implementation of <a href="https://en.wikipedia.org/wiki/Xorshift#xoshiro256++">xoshiro256++</a> PRNG.</p>
 
       <ul class="links">
