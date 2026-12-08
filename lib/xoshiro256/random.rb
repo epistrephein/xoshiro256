@@ -197,7 +197,7 @@ module Xoshiro256
     # Gives dup and clone their own state array, so copies advance independently.
     def initialize_copy(other)
       super
-      @state = other.state.dup
+      @state = @state.dup
     end
 
     # Advances the state by one step without the frozen check.
