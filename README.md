@@ -75,20 +75,16 @@ through their `random:` keyword, so a generator can be passed in place of Ruby's
 `Random`:
 
 ```ruby
-rng = Xoshiro256::Random.new(1234)
+rng = Xoshiro256::Random.new(42)
 
 deck = (1..52).to_a.shuffle(random: rng)
 hand = deck.sample(5, random: rng)
 ```
 
-Ruby shuffles with Fisher-Yates: walking the array from the end, it calls
-`rng.rand(n)` for each position and swaps the element with the one at the
-returned index. The result depends only on the generator's stream, so the same
-seed always produces the same order:
+As with the stream itself, the same seed always produces the same shuffle:
 
 ```ruby
-%w[a b c d e].shuffle(random: Xoshiro256::Random.new(42))
-# => ["c", "e", "d", "a", "b"]
+(1..52).to_a.shuffle(random: Xoshiro256::Random.new(42)) == deck # => true
 ```
 
 ### Parallel streams
