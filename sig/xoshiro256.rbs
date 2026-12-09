@@ -21,5 +21,6 @@ module Xoshiro256
     def jump: () -> self
     def long_jump: () -> self
     def state: () -> Array[Integer]
+    def ==: (untyped other) -> bool
   end
 end

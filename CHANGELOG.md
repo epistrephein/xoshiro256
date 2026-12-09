@@ -1,6 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Introduce `==`, comparing generators by class and current state like Ruby's `Random#==`.
+
 ## 0.2.0 - 2026-12-08
+
+### Changed
 
 - Reduce allocations in `jump` and `long_jump` by testing polynomial bits with `Integer#[]`.
 - Speed up output generation by dropping redundant 64-bit masks when storing state.

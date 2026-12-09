@@ -192,6 +192,25 @@ module Xoshiro256
       @state.dup.freeze
     end
 
+    # Compares generators by their current state, like Ruby's `Random#==`.
+    #
+    # Generators of the same class are equal when they will produce the same
+    # stream from this point. {#seed} is ignored, so a generator restored with
+    # {.from_state} equals the seeded one it was saved from. Equality holds
+    # only until one of them advances. `eql?` and `hash` keep their identity
+    # semantics, because the state changes on every draw.
+    # @param other [Object] object to compare
+    # @return [Boolean] true if other is a generator of the same class with the same state
+    # @example
+    #   a = Xoshiro256::Random.new(42)
+    #   b = Xoshiro256::Random.new(42)
+    #   a == b # => true
+    #   b.next_u64
+    #   a == b # => false
+    def ==(other)
+      other.instance_of?(self.class) && other.state == @state
+    end
+
     private
 
     # Gives dup and clone their own state array, so copies advance independently.

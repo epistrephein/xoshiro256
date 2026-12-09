@@ -222,6 +222,36 @@ RSpec.describe Xoshiro256::Random do
     end
   end
 
+  describe "#==" do
+    it "is true for generators with the same seed" do
+      expect(rng).to eq(described_class.new(1))
+    end
+
+    it "is false once one generator advances" do
+      other = described_class.new(1)
+      other.next_u64
+      expect(rng).not_to eq(other)
+    end
+
+    it "ignores the seed when the state matches" do
+      expect(described_class.from_state(*rng.state)).to eq(rng)
+    end
+
+    it "holds for copies and frozen generators" do
+      expect([rng.dup, rng.dup.freeze]).to all(eq(rng))
+    end
+
+    it "is false for other classes, subclasses, and Ruby's Random" do
+      subclass = Class.new(described_class)
+      expect([subclass.new(1), Random.new(1), rng.state]).to all(satisfy { |other| rng != other })
+    end
+
+    it "keeps identity-based eql? and hash" do
+      other = described_class.new(1)
+      expect([rng.eql?(other), rng.hash == other.hash]).to eq([false, false])
+    end
+  end
+
   describe "jumping" do
     it "returns self and advances to a deterministic jump state" do
       expect(rng.jump).to equal(rng)
