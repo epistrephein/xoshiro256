@@ -8,8 +8,9 @@ Gem::Specification.new do |spec|
   spec.author      = "Tommaso Barbato"
   spec.email       = "tommasobarbato@gmail.com"
   spec.summary     = "Pure Ruby implementation of xoshiro256++"
-  spec.description = "A small, deterministic, dependency-free Ruby implementation of the " \
-                     "xoshiro256++ pseudorandom number generator, with SplitMix64 seeding and jump support."
+  spec.description = "A small, deterministic, dependency-free Ruby implementation " \
+                     "of the xoshiro256++ pseudorandom number generator, with " \
+                     "SplitMix64 seeding and jump support."
   spec.homepage    = "https://epistrephein.github.io/xoshiro256/"
   spec.license     = "MIT"
 
